@@ -1,0 +1,77 @@
+/* RecipeShare styles. Change the colours below to make the site your own. */
+:root {
+  --rs-primary: #0078d4;       /* Azure blue */
+  --rs-primary-dark: #005a9e;
+  --rs-accent: #e8f3fc;
+  --rs-bg: #f5f7fa;
+  --rs-text: #1f2937;
+}
+
+body {
+  background: var(--rs-bg);
+  color: var(--rs-text);
+  padding-bottom: 3rem;
+}
+
+/* Top bar */
+.rs-nav {
+  background: var(--rs-primary);
+  color: #fff;
+}
+.rs-nav .navbar-brand { color: #fff; font-weight: 700; }
+.rs-tagline { color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; }
+
+/* Cards */
+.rs-card,
+.recipe-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.recipe-card { height: 100%; overflow: hidden; }
+.recipe-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.recipe-card .btn { margin: 0 0.25rem 0.25rem 0; }
+
+.recipe-badge {
+  background: var(--rs-accent);
+  color: var(--rs-primary-dark);
+  font-weight: 600;
+}
+
+/* Ingredients and steps keep their line breaks */
+.recipe-detail {
+  white-space: pre-wrap;
+  background: var(--rs-accent);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+}
+.recipe-detail[hidden] { display: none; }
+
+/* Main button */
+.rs-btn {
+  background: var(--rs-primary);
+  border-color: var(--rs-primary);
+  color: #fff;
+}
+.rs-btn:hover,
+.rs-btn:focus {
+  background: var(--rs-primary-dark);
+  border-color: var(--rs-primary-dark);
+  color: #fff;
+}
+
+/* Status messages */
+.msg-ok { color: #107c10; font-weight: 600; }
+.msg-err { color: #c50f1f; font-weight: 600; }
+
+/* Form fields */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--rs-primary);
+  box-shadow: 0 0 0 0.2rem rgba(0, 120, 212, 0.2);
+}

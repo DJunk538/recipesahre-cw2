@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RecipeShare</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar rs-nav mb-4">
+    <div class="container">
+      <span class="navbar-brand mb-0 h1">RecipeShare</span>
+      <span class="rs-tagline">Share and find recipes for every cook</span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Add a recipe -->
+      <div class="col-lg-4">
+        <div class="card rs-card">
+          <div class="card-body">
+            <h2 class="h5">Add a recipe</h2>
+            <form id="addForm">
+              <div class="mb-2"><label class="form-label" for="userName">Your name</label>
+                <input class="form-control" id="userName" name="userName" required></div>
+              <div class="mb-2"><label class="form-label" for="title">Title</label>
+                <input class="form-control" id="title" name="title" required></div>
+              <div class="mb-2"><label class="form-label" for="category">Category</label>
+                <select class="form-select" id="category" name="category">
+                  <option>Breakfast</option><option>Lunch</option><option>Dinner</option>
+                  <option>Dessert</option><option>Snack</option>
+                </select></div>
+              <div class="mb-2"><label class="form-label" for="ingredients">Ingredients</label>
+                <textarea class="form-control" id="ingredients" name="ingredients" rows="3" required></textarea></div>
+              <div class="mb-2"><label class="form-label" for="steps">Steps</label>
+                <textarea class="form-control" id="steps" name="steps" rows="4" required></textarea></div>
+              <div class="mb-2"><label class="form-label" for="videoUrl">Video link (optional)</label>
+                <input class="form-control" id="videoUrl" name="videoUrl" placeholder="https://..."></div>
+              <div class="mb-3"><label class="form-label" for="File">Photo of the dish</label>
+                <input class="form-control" type="file" id="File" name="File" accept="image/*" required></div>
+              <button type="submit" class="btn rs-btn w-100" id="subNewForm">Share recipe</button>
+              <div id="addStatus" class="mt-2"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipe list -->
+      <div class="col-lg-8">
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+          <h2 class="h5 mb-0 me-auto">Recipes</h2>
+          <select class="form-select w-auto" id="filterCategory">
+            <option value="">All categories</option>
+            <option>Breakfast</option><option>Lunch</option><option>Dinner</option>
+            <option>Dessert</option><option>Snack</option>
+          </select>
+          <button class="btn btn-outline-primary" id="retRecipes">Refresh</button>
+        </div>
+        <div id="RecipeList" class="row g-3"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Edit modal -->
+  <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Edit recipe</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <input type="hidden" id="editId">
+          <div class="mb-2"><label class="form-label" for="editTitle">Title</label>
+            <input class="form-control" id="editTitle"></div>
+          <div class="mb-2"><label class="form-label" for="editCategory">Category</label>
+            <select class="form-select" id="editCategory">
+              <option>Breakfast</option><option>Lunch</option><option>Dinner</option>
+              <option>Dessert</option><option>Snack</option></select></div>
+          <div class="mb-2"><label class="form-label" for="editIngredients">Ingredients</label>
+            <textarea class="form-control" id="editIngredients" rows="3"></textarea></div>
+          <div class="mb-2"><label class="form-label" for="editSteps">Steps</label>
+            <textarea class="form-control" id="editSteps" rows="4"></textarea></div>
+          <div class="mb-2"><label class="form-label" for="editVideoUrl">Video link</label>
+            <input class="form-control" id="editVideoUrl"></div>
+          <div id="editStatus"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn rs-btn" id="saveEdit">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Later: the Translate box (Lab 12) and the Ask for Help box (Lab 11) go here -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
